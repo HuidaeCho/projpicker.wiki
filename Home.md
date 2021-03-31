@@ -1,10 +1,24 @@
 # Welcome to the projpicker wiki!
 
-## Listing all EPSG codes
+## Listing all projections
 
 https://gis.stackexchange.com/a/330283
 ```bash
-sqlite3 /usr/share/proj/proj.db "SELECT code FROM projected_crs WHERE auth_name = 'EPSG';"
+sqlite3 /usr/share/proj/proj.db "SELECT name,auth_name,code FROM projected_crs WHERE auth_name = 'EPSG';"
+```
+Notice that `names` are not unique. For example,
+```bash
+sqlite3 /usr/share/proj/proj.db "select name,auth_name,code from projected_crs where name='WGS84 UTM Sud Fuseau 1'"
+WGS84 UTM Sud Fuseau 1|IGNF|WGS84UTM1S
+WGS84 UTM Sud Fuseau 1|IGNF|UTM01SW84
+```
+
+`auth_name || code`` is unique.
+```bash
+sqlite3 /usr/share/proj/proj.db "select auth_name||code from projected_crs" | wc
+   7401    7401   73596
+sqlite3 /usr/share/proj/proj.db "select distinct (auth_name||code) from projected_crs" | wc
+   7401    7401   73596
 ```
 
 ## Retrieving projection information
@@ -65,9 +79,7 @@ PROJJSON:
 Database or not?
 ```sql
 create table projbbox (
-  name varchar(100) primary key,
-  authority varchar(100) not null,
-  code int not null,
+  auth_code varchar(100) primary key,
   south_latitude real not null,
   west_longitude real not null,
   north_latitude real not null,
