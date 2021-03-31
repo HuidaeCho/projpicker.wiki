@@ -65,13 +65,13 @@ PROJJSON:
 Database or not?
 ```sql
 create table projbbox (
-  proj_id varchar(100), # better name for a/the single-word identifier of a coordinate system? crs?
-  authority varchar(100),
-  code int,
-  south_latitude real,
-  west_longitude real,
-  north_latitude real,
-  east_longitude real
+  proj_id varchar(100) primary key, # better name for a/the single-word identifier of a coordinate system? crs?
+  authority varchar(100) not null,
+  code int not null,
+  south_latitude real not null,
+  west_longitude real not null,
+  north_latitude real not null,
+  east_longitude real not null
 )
 ```
 
