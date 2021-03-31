@@ -13,7 +13,7 @@ WGS84 UTM Sud Fuseau 1|IGNF|WGS84UTM1S
 WGS84 UTM Sud Fuseau 1|IGNF|UTM01SW84
 ```
 
-`auth_name || code`` is unique.
+`auth_name || code` is unique.
 ```bash
 sqlite3 /usr/share/proj/proj.db "select auth_name||code from projected_crs" | wc
    7401    7401   73596
