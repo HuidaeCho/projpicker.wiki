@@ -80,10 +80,13 @@ Database or not?
 ```sql
 create table projbbox (
   auth_code varchar(100) primary key,
+  name varchar(100) not null,
   south_latitude real not null,
   west_longitude real not null,
   north_latitude real not null,
-  east_longitude real not null
+  east_longitude real not null,
+  agencies varchar(100),
+  products varchar(100)
 )
 ```
 
