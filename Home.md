@@ -1,5 +1,65 @@
 # Welcome to the projpicker wiki!
 
+## Listing all EPSG codes
+
+https://gis.stackexchange.com/a/330283
+```bash
+sqlite3 /usr/share/proj/proj.db "SELECT code FROM projected_crs WHERE auth_name = 'EPSG';"
+```
+
+## Retrieving projection information
+
+```bash
+$ projinfo -o projjson epsg:4326
+```
+outputs
+```yaml
+PROJJSON:
+{
+  "$schema": "https://proj.org/schemas/v0.2/projjson.schema.json",
+  "type": "GeographicCRS",
+  "name": "WGS 84",
+  "datum": {
+    "type": "GeodeticReferenceFrame",
+    "name": "World Geodetic System 1984",
+    "ellipsoid": {
+      "name": "WGS 84",
+      "semi_major_axis": 6378137,
+      "inverse_flattening": 298.257223563
+    }
+  },
+  "coordinate_system": {
+    "subtype": "ellipsoidal",
+    "axis": [
+      {
+        "name": "Geodetic latitude",
+        "abbreviation": "Lat",
+        "direction": "north",
+        "unit": "degree"
+      },
+      {
+        "name": "Geodetic longitude",
+        "abbreviation": "Lon",
+        "direction": "east",
+        "unit": "degree"
+      }
+    ]
+  },
+  "scope": "Horizontal component of 3D system.",
+  "area": "World.",
+  "bbox": {
+    "south_latitude": -90,
+    "west_longitude": -180,
+    "north_latitude": 90,
+    "east_longitude": 180
+  },
+  "id": {
+    "authority": "EPSG",
+    "code": 4326
+  }
+}
+```
+
 ## Discussions
 
 https://github.com/OSGeo/grass/issues/1253#issuecomment-776849517
