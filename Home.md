@@ -10,7 +10,7 @@ sqlite3 /usr/share/proj/proj.db "SELECT code FROM projected_crs WHERE auth_name 
 ## Retrieving projection information
 
 ```bash
-$ projinfo -o projjson epsg:4326
+projinfo -o projjson epsg:4326
 ```
 outputs
 ```yaml
