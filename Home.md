@@ -65,7 +65,7 @@ PROJJSON:
 Database or not?
 ```sql
 create table projbbox (
-  proj_id varchar(100) primary key, # better name for a/the single-word identifier of a coordinate system? crs?
+  name varchar(100) primary key,
   authority varchar(100) not null,
   code int not null,
   south_latitude real not null,
