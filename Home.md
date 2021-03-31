@@ -64,7 +64,7 @@ PROJJSON:
 
 Database or not?
 ```sql
-create table (
+create table projbbox (
   proj_id varchar(100), # better name for a/the single-word identifier of a coordinate system? crs?
   authority varchar(100),
   code int,
