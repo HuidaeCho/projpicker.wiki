@@ -6,7 +6,7 @@ https://gis.stackexchange.com/a/330283
 ```bash
 sqlite3 /usr/share/proj/proj.db "SELECT name,auth_name,code FROM projected_crs WHERE auth_name = 'EPSG';"
 ```
-Notice that `names` are not unique. For example,
+Notice that `name`s are not unique. For example,
 ```bash
 sqlite3 /usr/share/proj/proj.db "select name,auth_name,code from projected_crs where name='WGS84 UTM Sud Fuseau 1'"
 WGS84 UTM Sud Fuseau 1|IGNF|WGS84UTM1S
