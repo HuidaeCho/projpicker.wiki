@@ -60,6 +60,21 @@ PROJJSON:
 }
 ```
 
+## Database schema
+
+Database or not?
+```sql
+create table (
+  proj_id varchar(100), # better name for a/the single-word identifier of a coordinate system? crs?
+  authority varchar(100),
+  code int,
+  south_latitude real,
+  west_longitude real,
+  north_latitude real,
+  east_longitude real
+)
+```
+
 ## Discussions
 
 https://github.com/OSGeo/grass/issues/1253#issuecomment-776849517
