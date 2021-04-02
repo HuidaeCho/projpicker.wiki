@@ -74,6 +74,10 @@ PROJJSON:
 }
 ```
 
+## Spatial indexing
+
+Split the world into a 1-degree grid, and assign indices to rectangles in the grid. Establish a relational table between the grid and projection bounding boxes.
+
 ## Database schema
 
 Database or not?
@@ -86,7 +90,19 @@ create table projbbox (
   north_latitude real not null,
   east_longitude real not null,
   agencies varchar(100),
-  products varchar(100)
+  products varchar(100),
+)
+
+create table grid (
+  index int primary key,
+  row int not null,
+  column int not null
+)
+
+create table grid_to_projbbox (
+  id int primary key,
+  index int not null,
+  auth_code varchar(100) not null
 )
 ```
 
