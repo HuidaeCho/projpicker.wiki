@@ -78,9 +78,8 @@ PROJJSON:
 
 Split the world into a 1-degree grid, and assign indices to rectangles in the grid. Establish a relational table between the grid and projection bounding boxes.
 
-## Database schema
+## Database schemas
 
-Database or not?
 ```sql
 create table projbbox (
   auth_code varchar(100) primary key,
