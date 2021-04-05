@@ -88,8 +88,13 @@ create table projbbox (
   west_longitude real not null,
   north_latitude real not null,
   east_longitude real not null,
-  agencies varchar(100),
-  products varchar(100),
+)
+
+create table proj_to_products (
+  id int primary key,
+  auth_code varchar(100) not null,
+  product varchar(100),
+  agency varchar(100)
 )
 
 create table grid (
