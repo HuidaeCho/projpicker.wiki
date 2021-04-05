@@ -90,7 +90,7 @@ create table projbbox (
   east_longitude real not null,
 )
 
-create table proj_to_products (
+create table projbbox_to_products (
   id int primary key,
   auth_code varchar(100) not null,
   product varchar(100),
