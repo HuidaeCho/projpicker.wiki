@@ -74,6 +74,10 @@ PROJJSON:
 }
 ```
 
+## Input/output format
+
+We will use JSON and GeoJSON for non-geospatial and geospatial data input and output, respectively.
+
 ## Spatial indexing
 
 Split the world into a 1-degree grid, and assign indices to rectangles in the grid. Establish a relational table between the grid and projection bounding boxes.
