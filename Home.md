@@ -1,18 +1,16 @@
 # Welcome to the projpicker wiki!
 
-## Main coordinate system
+## Input coordinate system
 
 EPSG:4326 (unprojected lat/long)
 
-## Supported coordinate systems
+## Supported output coordinate systems
 
-Main CRSs:
-* Projected coordinate systems (`projected_crs` in `proj.db`)
-
-Optional CRSs when we have time:
-* Geodetic coordinate systems (`geodetic_crs` in `proj.db`)
-* Vertical coordinate systems (`vertical_crs` in `proj.db`)
-* Compound coordinate systems (`compound_crs` in `proj.db`)
+In the order of priority (table names from `proj.db`):
+1. Projected coordinate systems (`projected_crs`)
+2. Geodetic coordinate systems (`geodetic_crs`)
+3. Vertical coordinate systems (`vertical_crs`)
+4. Compound coordinate systems (`compound_crs`)
 
 ## Listing all projections
 
@@ -38,52 +36,143 @@ sqlite3 /usr/share/proj/proj.db "select distinct (auth_name||code) from projecte
 ## Retrieving projection information
 
 ```bash
-projinfo -o projjson epsg:4326
+sqlite3 /usr/share/proj/proj.db "select auth_name||':'||code from projected_crs"
+projinfo -o projjson EPSG:9674
 ```
 outputs
 ```yaml
 PROJJSON:
 {
   "$schema": "https://proj.org/schemas/v0.2/projjson.schema.json",
-  "type": "GeographicCRS",
-  "name": "WGS 84",
-  "datum": {
-    "type": "GeodeticReferenceFrame",
-    "name": "World Geodetic System 1984",
-    "ellipsoid": {
-      "name": "WGS 84",
-      "semi_major_axis": 6378137,
-      "inverse_flattening": 298.257223563
+  "type": "ProjectedCRS",
+  "name": "NAD83 / USFS R6 Albers",
+  "base_crs": {
+    "name": "NAD83",
+    "datum": {
+      "type": "GeodeticReferenceFrame",
+      "name": "North American Datum 1983",
+      "ellipsoid": {
+        "name": "GRS 1980",
+        "semi_major_axis": 6378137,
+        "inverse_flattening": 298.257222101
+      }
+    },
+    "coordinate_system": {
+      "subtype": "ellipsoidal",
+      "axis": [
+        {
+          "name": "Geodetic latitude",
+          "abbreviation": "Lat",
+          "direction": "north",
+          "unit": "degree"
+        },
+        {
+          "name": "Geodetic longitude",
+          "abbreviation": "Lon",
+          "direction": "east",
+          "unit": "degree"
+        }
+      ]
+    },
+    "id": {
+      "authority": "EPSG",
+      "code": 4269
     }
   },
-  "coordinate_system": {
-    "subtype": "ellipsoidal",
-    "axis": [
+  "conversion": {
+    "name": "US Forest Service region 6 Albers",
+    "method": {
+      "name": "Albers Equal Area",
+      "id": {
+        "authority": "EPSG",
+        "code": 9822
+      }
+    },
+    "parameters": [
       {
-        "name": "Geodetic latitude",
-        "abbreviation": "Lat",
-        "direction": "north",
-        "unit": "degree"
+        "name": "Latitude of false origin",
+        "value": 34,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8821
+        }
       },
       {
-        "name": "Geodetic longitude",
-        "abbreviation": "Lon",
-        "direction": "east",
-        "unit": "degree"
+        "name": "Longitude of false origin",
+        "value": -120,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8822
+        }
+      },
+      {
+        "name": "Latitude of 1st standard parallel",
+        "value": 43,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8823
+        }
+      },
+      {
+        "name": "Latitude of 2nd standard parallel",
+        "value": 48,
+        "unit": "degree",
+        "id": {
+          "authority": "EPSG",
+          "code": 8824
+        }
+      },
+      {
+        "name": "Easting at false origin",
+        "value": 600000,
+        "unit": "metre",
+        "id": {
+          "authority": "EPSG",
+          "code": 8826
+        }
+      },
+      {
+        "name": "Northing at false origin",
+        "value": 0,
+        "unit": "metre",
+        "id": {
+          "authority": "EPSG",
+          "code": 8827
+        }
       }
     ]
   },
-  "scope": "Horizontal component of 3D system.",
-  "area": "World.",
+  "coordinate_system": {
+    "subtype": "Cartesian",
+    "axis": [
+      {
+        "name": "Easting",
+        "abbreviation": "E",
+        "direction": "east",
+        "unit": "metre"
+      },
+      {
+        "name": "Northing",
+        "abbreviation": "N",
+        "direction": "north",
+        "unit": "metre"
+      }
+    ]
+  },
+  "scope": "Forestry.",
+  "area": "United States (USA) - Oregon and Washington.",
   "bbox": {
-    "south_latitude": -90,
-    "west_longitude": -180,
-    "north_latitude": 90,
-    "east_longitude": 180
+    "south_latitude": 41.98,
+    "west_longitude": -124.79,
+    "north_latitude": 49.05,
+    "east_longitude": -116.47
   },
   "id": {
     "authority": "EPSG",
-    "code": 4326
+    "code": 9674
   }
 }
 ```
