@@ -156,6 +156,10 @@ If we have more time,
 2. Relate coordinate systems with this information
 3. Output this information with selected coordinate systems in step 6 above
 
+## Future ideas
+
+1. Heuristic search for a coordinate system using non-lat/long coordinates from an unspecified coordinate system and approximate location names? How can we find that coordinate system?
+
 ## Discussions
 
 https://github.com/OSGeo/grass/issues/1253#issuecomment-776849517
