@@ -188,7 +188,17 @@ Read latitude and longitude, and return a tuple of
 {
   'epsg': epsg_code,
   'proj': proj_code,
-  'extent': [[ulx, uly], [urx, ury], [lrx, lry], [llx, lly]]
+  'extent': [[ulx, uly], [urx, ury], [lrx, lry], [llx, lly]],
+  'products': [
+    {
+      'name': 'UNG Gainesville LiDAR',
+      'auth': 'IESA'
+    },
+    {
+      'name': 'Hall County Remote Sensing Data',
+      'auth': 'Hall County'
+    },
+  ]
 }
 ```
 Just four corners may not be enough to correctly represent the boundary of a certain projection on an EPSG:4326 map. Extent will be in coordinates in EPSG:4326.
