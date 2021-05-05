@@ -1,5 +1,19 @@
 # Welcome to the projpicker wiki!
 
+## Main coordinate system
+
+EPSG:4326 (unprojected lat/long)
+
+## Supported coordinate systems
+
+Main CRSs:
+* Projected coordinate systems (`projected_crs` in `proj.db`)
+
+Optional CRSs when we have time:
+* Geodetic coordinate systems (`geodetic_crs` in `proj.db`)
+* Vertical coordinate systems (`vertical_crs` in `proj.db`)
+* Compound coordinate systems (`compound_crs` in `proj.db`)
+
 ## Listing all projections
 
 https://gis.stackexchange.com/a/330283
@@ -125,6 +139,22 @@ create table grid_to_projbbox (
   auth_code varchar(100) not null
 )
 ```
+
+## Project workflow
+
+The project started on May 5, 2021 and will end in July 31, 2021.
+
+1. Week 1: Understand the database `proj.db`
+2. Extract all bboxes from `proj.db`
+3. Create a new spatialite database that contains all densified bboxes (number of points as a parameter).
+4. OPTIONAL: Create spatial indexing
+5. Implement the reverse intersection search from a pair of lat/long to a list of selected densified bboxes
+6. Return all coordinate systems that contain the input lat/long
+
+If we have more time,
+1. Do research and find major agencies and products
+2. Relate coordinate systems with this information
+3. Output this information with selected coordinate systems in step 6 above
 
 ## Discussions
 
