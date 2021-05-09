@@ -3,7 +3,10 @@
 PROJ implements the standard ISO19111 per [OSGEO](https://www.osgeo.org/projects/proj/)
 * [ISO19111](https://docs.opengeospatial.org/as/18-005r4/18-005r4.html)
 
+Full tech paper for PROJ.8.0.1 as of May 8th, 2021
 * [PROJ coordinate transformation software library - Release 8.0.1](https://raw.githubusercontent.com/OSGeo/proj.4/gh-pages/proj.pdf)
+
+Spatialite documentation of *key* updates from PROJ.4 to PROJ.6, i.e. change from proj-strings to WKT (ISO19162).
 * [Update of "PROJ.6"](https://www.gaia-gis.it/fossil/libspatialite/info/e398b268f955f3e9b34fc6be4fe57cad7751adfa)
 
 ## ISO 19162 - WKT
