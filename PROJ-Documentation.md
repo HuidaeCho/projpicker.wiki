@@ -11,3 +11,14 @@ Spatialite documentation of *key* updates from PROJ.4 to PROJ.6, i.e. change fro
 
 ## ISO 19162 - WKT
 * [ISO 19162 - Geographic information — Well known text representation of coordinate reference systems](http://docs.opengeospatial.org/is/18-010r7/18-010r7.html)
+
+## CRS Tables
+
+'proj.db' has 5 tables corresponding to various coordinate reference systems.
+* 'compound_crs'
+* 'crs_view'
+* 'geodetic_crs'
+* 'projected_crs'
+* 'vertical_crs' 
+
+### 
