@@ -26,4 +26,12 @@ sqlite3 /usr/share/proj/proj.db ".tables" | grep crs
 * ``projected_crs``
 * ``vertical_crs``
 
-### 
+In order of importance: 
+1. Projected coordinate systems (`projected_crs`)
+2. Geodetic coordinate systems (`geodetic_crs`)
+3. Vertical coordinate systems (`vertical_crs`)
+4. Compound coordinate systems (`compound_crs`)
+
+### projected_crs
+
+"Derived from a CRS with a geodetic reference frame by applying the coordinate conversion known as a map projection." - ISO191111
