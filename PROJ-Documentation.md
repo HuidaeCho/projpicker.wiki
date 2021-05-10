@@ -14,11 +14,11 @@ Spatialite documentation of *key* updates from PROJ.4 to PROJ.6, i.e. change fro
 
 ## CRS Tables
 
-'proj.db' has 5 tables corresponding to various coordinate reference systems.
-* 'compound_crs'
-* 'crs_view'
-* 'geodetic_crs'
-* 'projected_crs'
-* 'vertical_crs' 
+``proj.db`` has 5 tables corresponding to various coordinate reference systems.
+* ``compound_crs``
+* ``crs_view``
+* ``geodetic_crs``
+* ``projected_crs``
+* ``vertical_crs``
 
 ### 
