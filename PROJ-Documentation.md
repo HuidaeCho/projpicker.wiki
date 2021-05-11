@@ -12,6 +12,12 @@ Spatialite documentation of *key* updates from PROJ.4 to PROJ.6, i.e. change fro
 ## ISO 19162 - WKT
 * [ISO 19162 - Geographic information — Well known text representation of coordinate reference systems](http://docs.opengeospatial.org/is/18-010r7/18-010r7.html)
 
+With in the WKT string, each object is comprised of a key word followed by a set of attributes. Delimeters which enclose each object are normally `[...]`. The `PROJ` library uses the same.
+
+Key works are case insensitive but will be in upper case when human readability is important.
+
+
+
 ## CRS Tables
 
 ``proj.db`` has 5 tables corresponding to various coordinate reference systems.
