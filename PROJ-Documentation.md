@@ -26,14 +26,14 @@ The `PROJJSON` format introduced in `PROJ.6` follows the WKT format as close as 
 
 WKT Examples:
 * EPSG:9674
-```bash
+```python
 USAGE[
     SCOPE["Forestry."],
     AREA["United States (USA) - Oregon and Washington."],
     BBOX[41.98,-124.79,49.05,-116.47]],
 ```
 * EPSG:4326
-```bash
+```python
 USAGE[
     SCOPE["Horizontal component of 3D system."],
     AREA["World."],
@@ -128,3 +128,93 @@ e.g. EPSG:4326
 sqlite3 /usr/share/proj/proj.db "SELECT code FROM geodetic_crs WHERE auth_name = 'EPSG';" | grep 4326
 4326
 ```
+
+## PROJ db
+
+The sqlite database provided follows the same format as described in *ISO 19162 - Geographic information — Well known text representation of coordinate reference systems* with each table representative of a main attribute that would be found in a WKT string.
+
+Both the scope (purpose and uses) and usage (area and bbox) attributes have their own tables which can be queried by both authorities and codes.
+```sql
+sqlite> .headers on
+sqlite> select * from extent limit 5;
+auth_name|code|name|description|south_lat|north_lat|west_lon|east_lon|deprecated
+EPSG|1024|Afghanistan|Afghanistan.|29.4|38.48|60.5|74.92|0
+EPSG|1025|Albania|Albania - onshore and offshore.|39.63|42.67|18.46|21.06|0
+EPSG|1026|Algeria|Algeria - onshore and offshore.|18.97|38.8|-8.67|11.99|0
+EPSG|1027|American Samoa|American Samoa - onshore and offshore.|-17.56|-10.02|-173.75|-165.2|0
+EPSG|1028|Andorra|Andorra.|42.43|42.66|1.42|1.79|0
+sqlite> select * from scope limit 5;
+auth_name|code|scope|deprecated
+EPSG|1024|Not known.|0
+EPSG|1025|?|1
+EPSG|1026|Spatial referencing.|0
+EPSG|1027|Geodesy.|0
+EPSG|1028|Cadastre.|0
+```
+
+### Querying extent and scope
+
+The usage table creates a relation which is similar to the structure of the USAGE WKT attribute within which the extent and scope attributes are.  
+The usage table has the following columns
+```sql
+auth_name|code|object_table_name|object_auth_name|object_code|extent_auth_name|extent_code|scope_auth_name|scope_code
+```
+**To query extent and scope their respective codes must be obtained from the `usage` table**. 
+The EPSG code which is used to identify the CRS will be queried against the `object_code`, **NOT** the `code` column. 
+
+
+I.e. if we **incorrectly** query the EPSG code 9674 against the `code` column, we get 
+```sql 
+sqlite3 /usr/share/proj/proj.db "select * from usage where auth_name = 'EPSG' and code = 9674"
+EPSG|9674|conversion|EPSG|6236|EPSG|4156|EPSG|1055
+```
+where the `scope_code will be 1055 and the `extent_code` will be 4156. Using these we can query both tables
+```sql
+sqlite3 /usr/share/proj/proj.db "select * from scope where auth_name = 'EPSG' and code = 1055"
+EPSG|1055|Cadastre, engineering survey, topographic mapping (large scale).|0
+
+sqlite3 /usr/share/proj/proj.db "select * from extent where auth_name = 'EPSG' and code = 4156"
+EPSG|4156|Colombia - San Andres city|Colombia - San Andres city.|12.43|12.65|-81.82|-81.6|0
+```
+**These results are wrong!!**
+
+Instead we must query the EPSG code 9674 against the `object_code` column which returns 
+```sql
+sqlite3 /usr/share/proj/proj.db "select * from usage where auth_name = 'EPSG' and object_code = 9674"
+EPSG|14787|projected_crs|EPSG|9674|EPSG|2381|EPSG|1165
+```
+where 1165 is the `scope_code` and 2381 is the `extent_code`. When queried respectively we get
+```sql
+sqlite3 /usr/share/proj/proj.db "select * from scope where auth_name = 'EPSG' and code = 1165"
+EPSG|1165|Forestry.|0
+
+sqlite3 /usr/share/proj/proj.db "select * from extent where auth_name = 'EPSG' and code = 2381"
+EPSG|2381|USA - Oregon and Washington|United States (USA) - Oregon and Washington.|41.98|49.05|-124.79|-116.47|0
+```
+**These are correct** and we can verify these results directly with both the PROJ WKT and PROJJSON outputs for the same EPSG code
+```python
+USAGE[
+    SCOPE["Forestry."],
+    AREA["United States (USA) - Oregon and Washington."],
+    BBOX[41.98,-124.79,49.05,-116.47]],
+ID["EPSG",9674]]
+```
+```json
+  "scope": "Forestry.",
+  "area": "United States (USA) - Oregon and Washington.",
+  "bbox": {
+    "south_latitude": 41.98,
+    "west_longitude": -124.79,
+    "north_latitude": 49.05,
+    "east_longitude": -116.47
+  },
+  "id": {
+    "authority": "EPSG",
+    "code": 9674
+```
+
+
+
+ 
+
+
