@@ -168,7 +168,7 @@ I.e. if we **incorrectly** query the EPSG code 9674 against the `code` column, w
 sqlite3 /usr/share/proj/proj.db "select * from usage where auth_name = 'EPSG' and code = 9674"
 EPSG|9674|conversion|EPSG|6236|EPSG|4156|EPSG|1055
 ```
-where the `scope_code will be 1055 and the `extent_code` will be 4156. Using these we can query both tables
+where the `scope_code` will be 1055 and the `extent_code` will be 4156. Using these we can query both tables
 ```sql
 sqlite3 /usr/share/proj/proj.db "select * from scope where auth_name = 'EPSG' and code = 1055"
 EPSG|1055|Cadastre, engineering survey, topographic mapping (large scale).|0
@@ -184,6 +184,7 @@ sqlite3 /usr/share/proj/proj.db "select * from usage where auth_name = 'EPSG' an
 EPSG|14787|projected_crs|EPSG|9674|EPSG|2381|EPSG|1165
 ```
 where 1165 is the `scope_code` and 2381 is the `extent_code`. When queried respectively we get
+
 ```sql
 sqlite3 /usr/share/proj/proj.db "select * from scope where auth_name = 'EPSG' and code = 1165"
 EPSG|1165|Forestry.|0
