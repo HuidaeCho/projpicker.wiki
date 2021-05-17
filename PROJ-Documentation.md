@@ -218,6 +218,7 @@ ID["EPSG",9674]]
 
 Is bounding box always "defined in rectangular bboxes in lat/long, not in a projected CS"?
 
+https://github.com/OSGeo/PROJ/issues/1461
 
 
  
