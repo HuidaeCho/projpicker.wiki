@@ -218,7 +218,19 @@ ID["EPSG",9674]]
 
 Is bounding box always "defined in rectangular bboxes in lat/long, not in a projected CS"?
 
-https://github.com/OSGeo/PROJ/issues/1461
+PROJ uses ISO 19115-1 Geographic information — Metadata to dictate metadata standardizations. ISO 19115-1 also dictates essentially every other standard pertaining to Geospatial Data Management. I am not able to get ISO 19115-1 in full without buying it,  however using other standards and resources I am able to gather that it dictates that Geographic Bounding boxes are to be in Decimal Degrees lat/lon.
+
+The geographic bounding box is found in class EX_GeographicBoundingBox in all documents and GeographicBoundingBox in all source code. Details about the specification can be seen in
+
+* [Spatial Data Standards for Facilities, Infrastructure, and Environment (SDSFIE) Table 90](https://www.sdsfieonline.org/Documents/SDSFIE-M-2.0-REVISION-2-FINAL-20190911.pdf)
+* [ICSM ISO19115-1 Metadata Best Practice Guide](https://icsm-au.github.io/metadata-working-group/defs/ExtentBoundingBox)
+* [Earth Science Information Partners (ESIP) Wiki](https://wiki.esipfed.org/EX_GeographicBoundingBox)
+* [ISO 19162 Section 7.3.2.3.3 ](http://docs.opengeospatial.org/is/18-010r7/18-010r7.html#33)
+* [EPA Metadata Technical Specification](https://www.epa.gov/geospatial/epa-metadata-technical-specification#spatial-extent)
+
+In addition, per the PROJ source code, the PROJ GeographicBoundingBox Class implements the GeographicBoundingBox from GeoAPI which uses coordinate values expressed in decimal degrees.
+
+
 
 
  
