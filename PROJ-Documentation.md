@@ -214,6 +214,10 @@ ID["EPSG",9674]]
     "code": 9674
 ```
 
+# BBOX
+
+Is bounding box always "defined in rectangular bboxes in lat/long, not in a projected CS"?
+
 
 
  
