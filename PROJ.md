@@ -9,10 +9,10 @@ Full tech paper for PROJ.8.0.1 as of May 8th, 2021
 Spatialite documentation of *key* updates from PROJ.4 to PROJ.6, i.e. change from proj-strings to WKT (ISO19162).
 * [Update of "PROJ.6"](https://www.gaia-gis.it/fossil/libspatialite/info/e398b268f955f3e9b34fc6be4fe57cad7751adfa)
 
-## ISO 19162 - WKT
+# ISO 19162 - WKT
 * [ISO 19162 - Geographic information — Well known text representation of coordinate reference systems](http://docs.opengeospatial.org/is/18-010r7/18-010r7.html)
 
-## WKT Characteristics
+# WKT Characteristics
 
 Within the WKT string, each object is comprised of a key word followed by a set of attributes. Delimiters which enclose each object are normally `[...]`. The `PROJ` library uses the same.
 
@@ -20,7 +20,7 @@ Key words are case insensitive but will be in upper case when human readability 
 
 The `PROJJSON` format introduced in `PROJ.6` follows the WKT format as close as possible.
 
-### Usage attribute
+## Usage attribute
 
 *optional attribute** which includes both `scope` and `extent`. `Extent` may consist of one or more of area textual description, area bounding box, vertical extent and/or temporal extent.
 
@@ -63,25 +63,25 @@ PROJJSON Examples:
 ```
 
 
-#### Scope 
+### Scope 
 
 Scope describes purpose and uses for which a CRS, datum, etc is applied. Within the WKT scope will be seen by `SCOPE["Map usage"]`.
 
-#### Extent
+### Extent
 
 Extent describes spatial applicability of a crs, datum, etc. 
 
 Horizontal extent can be described by description and/or geographic bounding box, but **not** by polygon due to string length considerations. 
 
-##### Area 
+#### Area 
 
 AREA is an **optional attribute** which describes a geographic are over which a crs or coordinate operation is applicable. I.e for  `EPSG:2000` 
 
-##### Geographic bounding box
+#### Geographic bounding box
 
 Describes "north up" area. It is an approximate description of location. Precision of two decimal places.
 
-## CRS Tables
+# CRS Tables
 
 ``proj.db`` has 5 tables corresponding to various coordinate reference systems.
 
@@ -101,7 +101,7 @@ In order of importance:
 3. Vertical coordinate systems (`vertical_crs`)
 4. Compound coordinate systems (`compound_crs`)
 
-### projected_crs
+## projected_crs
 
 "Derived from a CRS with a geodetic reference frame by applying the coordinate conversion known as a map projection." - ISO191111
 
@@ -113,7 +113,7 @@ sqlite3 /usr/share/proj/proj.db "SELECT code FROM projected_crs WHERE auth_name 
    5120    5120   27068
 ```
 
-### geodetic_crs
+## geodetic_crs
 
 Contains global coordinate systems 
 
@@ -129,7 +129,7 @@ sqlite3 /usr/share/proj/proj.db "SELECT code FROM geodetic_crs WHERE auth_name =
 4326
 ```
 
-## PROJ db
+# PROJ db
 
 The sqlite database provided follows the same format as described in *ISO 19162 - Geographic information — Well known text representation of coordinate reference systems* with each table representative of a main attribute that would be found in a WKT string.
 
@@ -152,7 +152,7 @@ EPSG|1027|Geodesy.|0
 EPSG|1028|Cadastre.|0
 ```
 
-### Querying extent and scope
+## Querying extent and scope
 
 The usage table creates a relation which is similar to the structure of the USAGE WKT attribute within which the extent and scope attributes are.  
 The usage table has the following columns
