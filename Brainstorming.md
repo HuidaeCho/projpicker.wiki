@@ -1,4 +1,4 @@
-# Welcome to the ProjPicker wiki!
+# Brainstorming
 
 ## Input coordinate system
 
