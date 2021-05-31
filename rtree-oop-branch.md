@@ -1,3 +1,5 @@
+# Creating ProjPicker DB and Spatialite
+
 Right now, I am constructing spatialite calls directly from the sqlite3 module.
 
 This means that we have to convert our geometry to Spatialite geometry syntax. This can be done by removing every other comma and by removing all braces/brackets except the outside ones.
