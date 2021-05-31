@@ -1,4 +1,4 @@
-# PROJ Documentation and standards
+# PROJ documentation and standards
 
 PROJ implements the standard ISO19111 per [OSGEO](https://www.osgeo.org/projects/proj/)
 * [ISO19111](https://docs.opengeospatial.org/as/18-005r4/18-005r4.html)
@@ -229,10 +229,3 @@ The geographic bounding box is found in class EX_GeographicBoundingBox in all do
 * [EPA Metadata Technical Specification](https://www.epa.gov/geospatial/epa-metadata-technical-specification#spatial-extent)
 
 In addition, per the PROJ source code, the PROJ GeographicBoundingBox Class implements the GeographicBoundingBox from GeoAPI which uses coordinate values expressed in decimal degrees.
-
-
-
-
- 
-
-
