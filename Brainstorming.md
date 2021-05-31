@@ -179,7 +179,7 @@ PROJJSON:
 
 We will use JSON and GeoJSON for non-geospatial and geospatial data input and output, respectively.
 
-## API
+# API
 
 Read latitude and longitude, and return a tuple of
 ```yaml
@@ -201,7 +201,7 @@ Read latitude and longitude, and return a tuple of
 ```
 Just four corners may not be enough to correctly represent the boundary of a certain projection on an EPSG:4326 map. Extent will be in coordinates in EPSG:4326.
 
-## Spatial indexing
+# Spatial indexing
 
 Split the world into a 1-degree grid, and assign indices to rectangles in the grid. Establish a relational table between the grid and projection bounding boxes.
 
