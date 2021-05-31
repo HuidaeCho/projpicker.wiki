@@ -2,7 +2,7 @@
 
 EPSG:4326 (unprojected lat/long)
 
-## Supported output coordinate systems
+# Supported output coordinate systems
 
 In the order of priority (table names from `proj.db`):
 1. Projected coordinate systems (`projected_crs`)
