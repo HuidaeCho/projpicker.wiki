@@ -1,6 +1,4 @@
-# Brainstorming
-
-## Input coordinate system
+# Input coordinate system
 
 EPSG:4326 (unprojected lat/long)
 
@@ -12,7 +10,7 @@ In the order of priority (table names from `proj.db`):
 3. Vertical coordinate systems (`vertical_crs`)
 4. Compound coordinate systems (`compound_crs`)
 
-## Listing all projections
+# Listing all projections
 
 https://gis.stackexchange.com/a/330283
 ```bash
@@ -33,7 +31,7 @@ sqlite3 /usr/share/proj/proj.db "select distinct (auth_name||code) from projecte
    7401    7401   73596
 ```
 
-## Retrieving projection information
+# Retrieving projection information
 
 ```bash
 sqlite3 /usr/share/proj/proj.db "select auth_name||':'||code from projected_crs"
@@ -177,7 +175,7 @@ PROJJSON:
 }
 ```
 
-## Input/output format
+# Input/output format
 
 We will use JSON and GeoJSON for non-geospatial and geospatial data input and output, respectively.
 
@@ -207,7 +205,7 @@ Just four corners may not be enough to correctly represent the boundary of a cer
 
 Split the world into a 1-degree grid, and assign indices to rectangles in the grid. Establish a relational table between the grid and projection bounding boxes.
 
-## Database schemas
+# Database schemas
 
 ```sql
 create table projbbox (
