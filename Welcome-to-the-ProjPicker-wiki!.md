@@ -1,4 +1,4 @@
-# Welcome to the projpicker wiki!
+# Welcome to the ProjPicker wiki!
 
 ## Input coordinate system
 
