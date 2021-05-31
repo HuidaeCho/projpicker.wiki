@@ -15,6 +15,10 @@ The project started on May 5, 2021 and will end in July 31, 2021.
 6. <del>Return all coordinate systems that contain the input lat/long</del>
    * rtree-oop: Supports point intersection
    * main: Supports points, polylines, polygons, and bounding boxes *within* operations
+7. Implement GUIs
+   * ArcGIS Pro Toolbox
+   * Web
+   * Desktop
 
 If we have more time,
 1. Do research and find major agencies and products
