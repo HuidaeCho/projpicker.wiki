@@ -15,7 +15,7 @@ select auth_code, name, AsText(geom) from projbbox
 
 We can create the intial database of projected_crs codes
 ```bash
-./generate_db.py projected_crs -p 2
+./build_db.py projected_crs -p 2
 ```
 where `-p` indicates the number of points in the densified bounding box. We use two points here just to provide a smaller output for the purpose of example. The default number of points is 100.
 
